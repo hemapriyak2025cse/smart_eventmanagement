@@ -1,0 +1,33 @@
+{% extends "events/base.html" %}
+{% block title %}My Tickets{% endblock %}
+{% block content %}
+<h2>🎟️ My Tickets</h2>
+
+{% if tickets %}
+<div class="tickets-grid">
+  {% for ticket in tickets %}
+  <div class="ticket-card">
+    <div class="ticket-info">
+      <h3>{{ ticket.event.title }}</h3>
+      <p>📅 {{ ticket.event.event_date }} at {{ ticket.event.event_time }}</p>
+      <p>📍 {{ ticket.event.venue }}</p>
+      <p class="ticket-uid">ID: {{ ticket.ticket_uid }}</p>
+      <p class="booked-at">Booked: {{ ticket.booked_at|date:"Y-m-d" }}</p>
+    </div>
+    <div class="ticket-qr">
+      <img src="/media/qrcodes/{{ ticket.ticket_uid }}.png"
+           alt="QR Code" width="120" height="120"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
+      <p style="display:none; font-size:0.75rem; color:#888">QR not generated yet</p>
+      <p class="qr-label">Scan at entrance</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <p>You haven't booked any tickets yet.</p>
+  <a href="{% url 'index' %}" class="btn-primary">Browse Events</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "events/base.html" %}
+{% block title %}Create Event{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h2>➕ Create New Event</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Event Title</label>
+    <input type="text" name="title" required placeholder="e.g. Community Clean-Up Drive" value="{{ form.title.value|default:'' }}"/>
+    <label>Description</label>
+    <textarea name="description" rows="4" placeholder="Describe the event...">{{ form.description.value|default:'' }}</textarea>
+    <label>Venue</label>
+    <input type="text" name="venue" required placeholder="e.g. City Park, Block 5" value="{{ form.venue.value|default:'' }}"/>
+    <div class="form-row">
+      <div>
+        <label>Date</label>
+        <input type="date" name="event_date" required value="{{ form.event_date.value|default:'' }}"/>
+      </div>
+      <div>
+        <label>Time</label>
+        <input type="time" name="event_time" required value="{{ form.event_time.value|default:'' }}"/>
+      </div>
+      <div>
+        <label>Capacity</label>
+        <input type="number" name="capacity" required min="1" value="{{ form.capacity.value|default:'50' }}"/>
+      </div>
+    </div>
+    {% if form.errors %}
+      {% for field, errors in form.errors.items %}
+        {% for error in errors %}<p style="color:red">{{ error }}</p>{% endfor %}
+      {% endfor %}
+    {% endif %}
+    <button type="submit" class="btn-primary">Create Event</button>
+    <a href="{% url 'admin_dashboard' %}" class="btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

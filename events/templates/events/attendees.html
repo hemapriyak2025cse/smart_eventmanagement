@@ -1,0 +1,39 @@
+{% extends "events/base.html" %}
+{% block title %}Attendees — {{ event.title }}{% endblock %}
+{% block content %}
+<h2>👥 Attendees: {{ event.title }}</h2>
+<p>📅 {{ event.event_date }} | 📍 {{ event.venue }}</p>
+
+<div class="stats-bar" style="margin:1rem 0">
+  <div class="stat"><span>{{ tickets|length }}</span> Registered</div>
+  <div class="stat"><span>{{ attended_count }}</span> Checked In</div>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>#</th><th>Name</th><th>Email</th><th>Ticket ID</th><th>Booked At</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tickets %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ t.user.name }}</td>
+      <td>{{ t.user.email }}</td>
+      <td style="font-family:monospace; font-size:0.8rem">{{ t.ticket_uid|slice:":16" }}...</td>
+      <td>{{ t.booked_at|date:"Y-m-d" }}</td>
+      <td>
+        {% if t.is_attended %}
+          <span class="badge admin">✅ Attended</span>
+        {% else %}
+          <span class="badge participant">⏳ Pending</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="empty">No registrations yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{% url 'admin_dashboard' %}" class="btn-outline" style="margin-top:1rem">← Back to Dashboard</a>
+{% endblock %}

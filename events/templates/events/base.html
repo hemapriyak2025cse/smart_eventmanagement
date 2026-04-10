@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Smart Event Platform{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{% url 'index' %}" class="brand">🏙️ EventHub <span>SDG 11</span></a>
+  <div class="nav-links">
+    <a href="{% url 'events_list' %}">Events</a>
+    {% if user.is_authenticated %}
+      {% if user.role == 'admin' %}
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'create_event' %}">+ Create Event</a>
+        <a href="{% url 'scan_qr' %}">📷 Scan QR</a>
+      {% else %}
+        <a href="{% url 'my_tickets' %}">🎟️ My Tickets</a>
+      {% endif %}
+      <a href="{% url 'logout' %}" class="btn-outline">Logout ({{ user.name }})</a>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'register' %}" class="btn-primary">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<main class="container">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>🌍 Smart Event Platform — Aligned with <strong>SDG 11: Sustainable Cities &amp; Communities</strong></p>
+</footer>
+
+</body>
+</html>

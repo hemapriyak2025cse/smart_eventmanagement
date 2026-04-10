@@ -1,0 +1,17 @@
+{% extends "events/base.html" %}
+{% block title %}Home — Smart Event Platform{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>🏙️ Smart Event Management</h1>
+  <p>Discover and book community events. Supporting sustainable urban life.</p>
+  <a href="{% url 'events_list' %}" class="btn-primary">Browse Events</a>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span>{{ stats.total_events }}</span> Events</div>
+  <div class="stat"><span>{{ stats.total_users }}</span> Participants</div>
+  <div class="stat"><span>{{ stats.total_tickets }}</span> Tickets Booked</div>
+  <div class="stat"><span>{{ stats.total_attended }}</span> Attended</div>
+</div>
+{% endblock %}

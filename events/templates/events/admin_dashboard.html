@@ -1,0 +1,62 @@
+{% extends "events/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>📊 Admin Dashboard</h2>
+
+<div class="stats-bar">
+  <div class="stat"><span>{{ stats.total_events }}</span> Events</div>
+  <div class="stat"><span>{{ stats.total_users }}</span> Participants</div>
+  <div class="stat"><span>{{ stats.total_tickets }}</span> Tickets Sold</div>
+  <div class="stat"><span>{{ stats.total_attended }}</span> Check-ins</div>
+</div>
+
+<div class="section-header">
+  <h3>All Events</h3>
+  <a href="{% url 'create_event' %}" class="btn-primary">+ New Event</a>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Title</th><th>Date</th><th>Venue</th><th>Registrations</th><th>Capacity</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for event in events %}
+    <tr>
+      <td>{{ event.title }}</td>
+      <td>{{ event.event_date }} {{ event.event_time }}</td>
+      <td>{{ event.venue }}</td>
+      <td>{{ event.registrations }}</td>
+      <td>{{ event.capacity }}</td>
+      <td class="actions">
+        <a href="{% url 'event_detail' event.id %}">View</a>
+        <a href="{% url 'edit_event' event.id %}">Edit</a>
+        <a href="{% url 'event_attendees' event.id %}">Attendees</a>
+        <form method="POST" action="{% url 'delete_event' event.id %}" style="display:inline"
+              onsubmit="return confirm('Delete this event?')">
+          {% csrf_token %}
+          <button type="submit" class="link-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="empty">No events yet. <a href="{% url 'create_event' %}">Create one!</a></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3 style="margin-top:2rem">Registered Users</h3>
+<table class="data-table">
+  <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td><span class="badge {{ u.role }}">{{ u.role }}</span></td>
+      <td>{{ u.created_at|date:"Y-m-d" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

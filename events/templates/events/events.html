@@ -1,0 +1,33 @@
+{% extends "events/base.html" %}
+{% block title %}Events — Smart Event Platform{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>🗓️ All Events</h1>
+  <form method="GET" action="{% url 'events_list' %}" class="search-form">
+    <input type="text" name="search" placeholder="Search events by title, venue..." value="{{ search }}"/>
+    <button type="submit">🔍 Search</button>
+    {% if search %}<a href="{% url 'events_list' %}" class="btn-outline">Clear</a>{% endif %}
+  </form>
+</section>
+
+<div class="events-grid">
+  {% for event in events %}
+  <div class="event-card">
+    <div class="event-header">
+      <h3>{{ event.title }}</h3>
+      <span class="badge">{{ event.registrations }}/{{ event.capacity }}</span>
+    </div>
+    <p class="event-meta">📅 {{ event.event_date }} at {{ event.event_time }}</p>
+    <p class="event-meta">📍 {{ event.venue }}</p>
+    <p class="event-desc">{{ event.description|truncatechars:100 }}</p>
+    <div class="event-footer">
+      <span class="organizer">By {{ event.created_by.name }}</span>
+      <a href="{% url 'event_detail' event.id %}" class="btn-primary">View Details</a>
+    </div>
+  </div>
+  {% empty %}
+  <p class="empty">No events found. {% if user.role == 'admin' %}<a href="{% url 'create_event' %}">Create one!</a>{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

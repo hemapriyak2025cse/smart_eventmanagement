@@ -1,0 +1,32 @@
+{% extends "events/base.html" %}
+{% block title %}Edit Event{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h2>✏️ Edit Event</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Event Title</label>
+    <input type="text" name="title" required value="{{ form.title.value }}"/>
+    <label>Description</label>
+    <textarea name="description" rows="4">{{ form.description.value }}</textarea>
+    <label>Venue</label>
+    <input type="text" name="venue" required value="{{ form.venue.value }}"/>
+    <div class="form-row">
+      <div>
+        <label>Date</label>
+        <input type="date" name="event_date" required value="{{ form.event_date.value }}"/>
+      </div>
+      <div>
+        <label>Time</label>
+        <input type="time" name="event_time" required value="{{ form.event_time.value }}"/>
+      </div>
+      <div>
+        <label>Capacity</label>
+        <input type="number" name="capacity" required min="1" value="{{ form.capacity.value }}"/>
+      </div>
+    </div>
+    <button type="submit" class="btn-primary">Save Changes</button>
+    <a href="{% url 'admin_dashboard' %}" class="btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

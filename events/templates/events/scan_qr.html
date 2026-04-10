@@ -1,0 +1,22 @@
+{% extends "events/base.html" %}
+{% block title %}Scan QR — Attendance{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h2>📷 QR Code Scanner</h2>
+  <p>Enter the Ticket ID from the QR code to mark attendance.</p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Ticket ID (from QR)</label>
+    <input type="text" name="ticket_uid" required placeholder="e.g. A1B2C3D4E5F6..."
+           style="text-transform:uppercase; font-family:monospace"/>
+    <button type="submit" class="btn-primary">✅ Mark Attendance</button>
+  </form>
+
+  {% if result %}
+  <div class="scan-result {% if result.ok %}success{% else %}error{% endif %}">
+    {{ result.msg }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
